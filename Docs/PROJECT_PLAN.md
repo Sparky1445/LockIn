@@ -1,5 +1,8 @@
 # SafeIT — A Policy-Bound, Tamper-Evident Secure Container Format
-## Complete 5-Month Execution Plan (1 Aug 2026 → 31 Dec 2026)
+## Complete Execution Plan
+
+> ⚠ **Superseded on the schedule.** The phase content below is still useful; its
+> calendar is not. `MODULE_PLAN.md` §2 is the schedule.
 
 **Author:** Atharwa · **Type:** Final-year B.E./B.Tech CS major project
 **Stack:** Rust core (`safeit-core`) + two Java desktop apps over a JNI/FFI boundary + Java Spring Boot policy server
@@ -121,7 +124,7 @@ graduate-level insight.
 
 ## Part 3 — The 22-week plan
 
-Weeks run Saturday-to-Friday from **1 Aug 2026**. Each phase ends with a **hard artefact** —
+Each phase ends with a **hard artefact** —
 something you can show a supervisor. Never let a phase end with only "I read a lot".
 
 ### Phase 0 · Weeks 1–2 (Aug 1 – Aug 14) — Foundations & threat model

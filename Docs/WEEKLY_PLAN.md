@@ -6,11 +6,21 @@
 
 # SafeIT — Weekly Plan
 
-**Version 0.2** · **Status: authoritative — this is the only schedule** · Group 4, doc 18
+**Version 0.2** · **Status: SUPERSEDED — historical record, not the schedule** · Group 4, doc 18
 
-> **22 weeks from Sat 1 Aug 2026 ends Fri 1 January 2027**, not 31 December 2026. Weeks run
-> Saturday to Friday. Every other document that carries a date is wrong by definition; fix it and
-> point it here. `CLAUDE.md` yields to this file on anything schedule-related — and only on that.
+> ## ⛔ This is no longer the schedule
+>
+> The calendar below runs Aug 2026 → Jan 2027 and **expired**. The code freeze it
+> names passed without the code existing. It is kept because its two honest flags
+> — the hours-per-week estimate and the effective-freeze argument — are still the
+> clearest statement of why this project cannot be planned at full-time rates, and
+> because the replacement plan was built from them.
+>
+> **The schedule is `MODULE_PLAN.md` §2.** That file holds the only two dates in
+> the repository; everything else refers to modules and durations.
+>
+> Nothing below should be used to answer "when is X due". Read §1, *The two honest
+> flags*, and ignore every week number and date after it.
 
 Update this at the **end of a work session**, not after every task. A schedule updated fifteen
 times a week is a schedule nobody reads.
