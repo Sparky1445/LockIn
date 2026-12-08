@@ -1,0 +1,17 @@
+[package]
+name = "safeit-cli"
+version.workspace      = true
+edition.workspace      = true
+rust-version.workspace = true
+license.workspace      = true
+repository.workspace   = true
+
+[dependencies]
+safeit-format = { path = "../safeit-format" }
+safeit-crypto = { path = "../safeit-crypto" }
+safeit-policy = { path = "../safeit-policy" }
+safeit-device = { path = "../safeit-device" }
+
+[[bin]]
+name = "safeit"
+path = "src/main.rs"

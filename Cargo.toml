@@ -1,0 +1,52 @@
+# SafeIT workspace root.
+#
+# Dependency direction is a security property, not a style choice (CLAUDE.md,
+# "Repository layout"):
+#
+#     format  -> nothing internal
+#     crypto  -> format
+#     policy  -> nothing internal
+#     device  -> crypto
+#     jni     -> everything
+#     cli     -> everything
+#
+# safeit-format must never depend on safeit-device or safeit-policy. The parser
+# runs before the signature is verified, so it must not be able to reach code
+# that makes policy or device decisions.
+
+[workspace]
+resolver = "2"
+members = [
+    "crates/safeit-format",
+    "crates/safeit-crypto",
+    "crates/safeit-policy",
+    "crates/safeit-device",
+    "crates/safeit-jni",
+    "crates/safeit-cli",
+]
+
+[workspace.package]
+version      = "0.1.0"
+edition      = "2021"
+rust-version = "1.80"
+license      = "MIT OR Apache-2.0"
+repository   = "https://github.com/Sparky1445/LockIn"
+
+# Crypto dependencies stay commented until the module that needs them lands, and
+# are uncommented one at a time with the version and audit status recorded
+# (M1 lane L2). The tree builds with no external dependencies today.
+[workspace.dependencies]
+# aes-gcm            = "0.10"
+# chacha20poly1305   = "0.10"
+# hkdf               = "0.12"
+# hpke               = "0.12"
+# argon2             = "0.5"
+# ed25519-dalek      = "2"
+# sha2               = "0.10"
+# zeroize            = "1"
+# subtle             = "2"
+# ciborium           = "0.2"
+# thiserror          = "2"
+
+[profile.release]
+overflow-checks = true   # arithmetic on attacker-controlled lengths must not wrap in release

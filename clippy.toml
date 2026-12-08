@@ -1,0 +1,3 @@
+# The parser runs before the signature is verified, so a panic there is a
+# denial-of-service on a hostile file. Keep the bar high in library code.
+msrv = "1.80"

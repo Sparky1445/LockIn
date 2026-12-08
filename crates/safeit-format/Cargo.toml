@@ -1,0 +1,15 @@
+[package]
+name = "safeit-format"
+version.workspace      = true
+edition.workspace      = true
+rust-version.workspace = true
+license.workspace      = true
+repository.workspace   = true
+
+[lib]
+path = "src/lib.rs"
+
+# Intentionally empty. safeit-format is the first code to touch an untrusted
+# file, before the container signature has been verified. It must not be able
+# to reach safeit-device or safeit-policy; see the workspace root manifest.
+[dependencies]

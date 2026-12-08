@@ -1,0 +1,6 @@
+/target
+**/*.rs.bk
+Cargo.lock.orig
+
+# Session scratch that must never reach the repository
+/Claude outputs/
