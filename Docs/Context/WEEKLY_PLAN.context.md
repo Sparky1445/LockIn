@@ -3,7 +3,7 @@
 > Load this before reading `WEEKLY_PLAN.md`. It says what the document is authoritative for, what it
 > must not be used for, and what it constrains in your code.
 
-**One line:** The project's only schedule — the week-by-week calendar, the immovable dates, the two honest flags about available time, and the per-week template the plan is kept in.
+**One line:** **SUPERSEDED as the schedule.** Its Aug-2026-to-Jan-2027 calendar expired; `MODULE_PLAN.md` §2 is now the only place in the repository carrying a schedule date. Read this file for one thing only: §1, the two honest flags about available hours, which the replacement plan was built from.
 
 ---
 
@@ -12,9 +12,9 @@
 | | |
 |---|---|
 | **Status** | reconstructed |
-| **Wins on** | **Everything schedule-related, over every other document in the project, including `CLAUDE.md`.** Its own opening states that every other document carrying a date is wrong by definition, and `CLAUDE.md` names the same exception in its own authority rule. That covers: which week a task sits in, which weeks are lost to festivals and examinations, when the effective code freeze is, which milestone gates which, and what the plan deliberately excludes. |
+| **Wins on** | **Nothing any more.** It held the schedule authority until its calendar expired, and `CLAUDE.md` has been corrected to name `MODULE_PLAN.md` §2 instead. Its remaining value is §1: the argument that this project runs at 15–25 h/week, not at full-time rates, and the effective-freeze reasoning that follows from it. Both still hold and both shaped the current plan. |
 | **Defers to** | Everything else on everything else: `CLAUDE.md` on the invariants, `SPEC.md` on the format, `docs/adr/` on decisions, `PROJECT_PLAN.md` on what a phase is *for*, `DEMO_SCRIPT.md` on what the demo must contain, `SECURITY_PROPERTIES.md` on what a claim is bounded to. Its authority is over the calendar, "and only on that". |
-| **Fidelity** | **Class D — reconstructed from a summary.** `RECOVERY_NOTES.md` names its hour estimates and dates as the reconstruction's weakest numbers. It remains the schedule authority, so the prescribed remedy is **to re-cost it, not to cite it cautiously** — but until that happens, no figure, date or estimate in it may be quoted as a source. |
+| **Fidelity** | **Class D — reconstructed from a summary**, and now also out of date. No figure, date or estimate in it may be quoted as a source. The re-costing it once needed has happened: `MODULE_PLAN.md` v3.0 replaced it. |
 
 ## Read this document when
 

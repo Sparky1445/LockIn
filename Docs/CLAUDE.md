@@ -4,7 +4,8 @@
 
 > Loaded automatically at the start of every session. Read it fully before making any change.
 > When this file and any other document disagree, **this file wins** — then fix the other
-> document and say so. Exception: `docs/WEEKLY_PLAN.md` wins on anything schedule-related.
+> document and say so. Exception: `docs/MODULE_PLAN.md` §2 wins on anything schedule-related.
+> (`WEEKLY_PLAN.md` held that role until its calendar expired; it is now a historical record.)
 >
 > **v0.2 changelog.** Revised after `docs/ADVERSARIAL_REVIEW.md`: invariant 2 restated precisely
 > (it was overclaimed), invariant 3 extended to the licence protocol, invariant 6 added, the
@@ -18,8 +19,10 @@
 
 SafeIT wraps any file (`.pdf`, `.docx`, video, anything) into a `.sfit` container that is
 cryptographically inert off an enrolled device, tamper-evident, time-limited, remotely revocable,
-and forensically watermarked. Final-year B.Tech major project, 22 weeks from 1 Aug 2026 — which
-ends **1 Jan 2027**, not 31 Dec 2026. Live schedule: `docs/WEEKLY_PLAN.md`.
+and forensically watermarked. Final-year B.Tech major project, eleven modules over 23 working
+weeks. Live schedule: **`docs/MODULE_PLAN.md` §2** — the only place in this repository that
+carries a schedule date. Everywhere else, refer to a module (`M2`) or a duration ("three weeks
+after the wire contract freezes"), never to a date.
 
 **What SafeIT explicitly does NOT claim:** that a file cannot be copied, screenshotted, or
 photographed. Those are impossible on hardware the user controls. Never write a comment, doc line,
@@ -169,7 +172,7 @@ feature-flag argument was verified false as originally scaffolded.
 2. New behaviour has tests, including at least one negative case.
 3. Public items documented; every `unsafe` block carries a written safety argument.
 4. If a decision was made, an ADR exists in `docs/adr/`.
-5. `docs/WEEKLY_PLAN.md` updated **at the end of a work session**, not after every task.
+5. `docs/MODULE_PLAN.md` updated **at the end of a work session**, not after every task.
 
 **When blocked:** report what you tried, what failed, and the two options you see. Do not invent a
 design and proceed — on this project a plausible-looking wrong turn in crypto or format layout is
@@ -202,7 +205,7 @@ Read in this order when you need context:
 | The container format and key hierarchy | `docs/SPEC.md` |
 | Who talks to whom, with which fields | `docs/PROTOCOL_FLOWS.md` |
 | Why a design decision is what it is | `docs/adr/` — highest number wins |
-| What to build this week | `docs/WEEKLY_PLAN.md` |
+| What to build now, and in which lane | `docs/MODULE_PLAN.md` |
 | What a phase is for | `docs/PROJECT_PLAN.md` |
 | What the demo must do | `docs/DEMO_SCRIPT.md` |
 | Terminology — **read before SPEC** | `docs/GLOSSARY.md` |

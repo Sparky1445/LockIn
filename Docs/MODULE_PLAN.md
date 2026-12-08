@@ -78,42 +78,75 @@ done — regardless of whether the tests pass.
 
 ## 2. The calendar
 
-23 weeks, Mon 23 Nov 2026 → Fri 30 Apr 2027.
+**This section is the only place in the repository that carries a schedule date.**
+Everything else — every document, every task card, every ADR — refers to modules
+and durations, never to dates. When the schedule slips, you edit the two anchors
+below and nothing else in the repository becomes wrong.
 
-| | Module | Weeks | Dates |
+### The two anchors
+
+| | |
+|---|---|
+| **Work began** | Mon 23 Nov 2026 (M1, W01) |
+| **Submission** | end of W23 — **department's exact date still unconfirmed; get it and put it here** |
+
+23 working weeks between them. Weeks run Monday to Friday and are numbered W01
+upward from the start anchor.
+
+### Durations, not dates
+
+| | Module | Weeks | Length |
 |---|---|---|---|
-| **M1** | Foundations and unblocking | W01–W02 | 23 Nov – 4 Dec |
-| **M2** | The container on disk | W03–W05 | 7 Dec – 25 Dec |
-| **M3** | The two-half key | W06–W08 | 28 Dec – 15 Jan |
-| **M4** | Device binding | W09–W10 | 18 Jan – 29 Jan |
-| **M5** | The policy server | W11–W13 | 1 Feb – 19 Feb |
-| **M6** | **The vertical slice — the demo** | W14–W15 | 22 Feb – 5 Mar |
-| **M7** | Expiry and revocation, proven | W16 | 8 Mar – 12 Mar |
-| **M8** | The sender app | W17–W18 | 15 Mar – 26 Mar |
-| **M9** | The viewer app | W19–W20 | 29 Mar – 9 Apr |
-| **M10** | Attack lab and measurement | W21 | 12 Apr – 16 Apr |
-| **M11** | Thesis, paper, defence | W22–W23 | 19 Apr – 30 Apr |
+| **M1** | Foundations and unblocking | W01–W02 | 2 weeks |
+| **M2** | The container on disk | W03–W05 | 3 weeks |
+| **M3** | The two-half key | W06–W08 | 3 weeks |
+| **M4** | Device binding | W09–W10 | 2 weeks |
+| **M5** | The policy server | W11–W13 | 3 weeks |
+| **M6** | **The vertical slice — the demo** | W14–W15 | 2 weeks |
+| **M7** | Expiry and revocation, proven | W16 | 1 week |
+| **M8** | The sender app | W17–W18 | 2 weeks |
+| **M9** | The viewer app | W19–W20 | 2 weeks |
+| **M10** | Attack lab and measurement | W21 | 1 week |
+| **M11** | Thesis, paper, defence | W22–W23 | 2 weeks |
+
+A module is done when its exit condition is met, not when its week number passes.
+If a module runs long, the modules after it shift by the same amount and the cut
+order below decides what is dropped — the dates do not need rewriting, because
+there are none.
 
 ### Weeks where output will be low — planned for, not hoped against
 
 | Weeks | What | Consequence |
 |---|---|---|
-| W01–W03 | End-semester exams, already running | M1 is deliberately reading and decisions, not code |
-| W05–W06 | Christmas and New Year | M2 and M3 are given three weeks each for two weeks of work |
-| W11–W12 | **GATE, early February** | M5 is the Java server — `W1`/`W2` lead it, `A` is in the Prove lane and can be light |
+| W01–W03 | End-semester exams | M1 is deliberately reading and decisions, not code |
+| W05–W06 | Christmas and New Year | M2 and M3 get three weeks each for two weeks of work |
+| W11–W12 | **GATE** | M5 is the Java server — `W1`/`W2` lead it, `A` is in the Prove lane and can be light |
 
-That last row is deliberate. The one module Atharwa can afford to step back from is scheduled
-exactly where he cannot be available.
+That last row is deliberate. The one module Atharwa can afford to step back from
+is scheduled exactly where he cannot be available.
 
-### Five dates that cannot move
+### Five milestones that cannot move
 
-| Date | What |
+Stated against modules, so they travel with the work instead of going stale.
+
+| Milestone | When |
 |---|---|
-| **Fri 4 Dec 2026** | Wire contract frozen. Field names and endpoint paths fixed, in one file both sides read. |
-| **Fri 25 Dec 2026** | `tests/vectors/` frozen. After this, a failing vector means the format changed — that is the finding, not the obstacle. |
-| **Fri 5 Mar 2027** | **MVD recorded.** The end-to-end demo works on two machines and there is a video of it. |
-| **Fri 9 Apr 2027** | Code freeze. Nothing new after this; only fixes. |
-| **Fri 30 Apr 2027** | Submission. Work backwards — plagiarism check, printing and binding typically take the last two weeks, so the real freeze is earlier than it looks. **Get the department's exact dates in W01 and correct this table.** |
+| **Wire contract frozen** — field names and endpoint paths fixed, in one file both sides read | end of **M1** |
+| **`tests/vectors/` frozen** — after this a failing vector means the format changed, and that is the finding, not the obstacle | end of **M2** |
+| **MVD recorded** — the end-to-end demo works on two machines and there is a video of it | end of **M6** |
+| **Code freeze** — nothing new after this, only fixes | end of **M9** |
+| **Submission** | end of **M11** |
+
+Submission is the one milestone anchored to the outside world rather than to a
+module. Work backwards from it: plagiarism check, printing and binding typically
+take the last two weeks, so the real freeze is earlier than it looks. **Get the
+department's exact date and record it in the anchor table above — it is the only
+date the plan cannot derive.**
+
+### If the schedule slips
+
+Cut from the end, in this order: **M9, then M8, then part of M10, then M7.**
+Never cut M1–M6 — M6 is the demonstration everything else exists to support.
 
 ---
 
@@ -163,7 +196,7 @@ module. A team that skips it writes the same wrong cryptography three times.
 | **L5 · M** | Build `tests/vectors/` — the frozen known-answer files — and the generator that produced them. |
 
 **Exit.** Round-trip holds for 0 bytes, 1 byte, 1 MiB, and a file larger than one chunk · every
-malformed input is refused with the opaque `Denied` · **vectors frozen Fri 25 Dec** · Merkle root
+malformed input is refused with the opaque `Denied` · **vectors frozen at the end of M2** · Merkle root
 commitment binds the leaf count.
 
 **What must not happen.** Editing a test vector to make a test pass.
@@ -249,7 +282,7 @@ revoked so the next open fails. CLI only — no GUI.
 | **L4 · M** | **Record it.** Screen capture of the full sequence, plus the reset procedure timed under two minutes. |
 | **L5 · W1** | The network fallback ladder — what the demo does when the room's wifi fails. Five rungs, each tested. |
 
-**Exit.** **Fri 5 Mar: the recording exists.** From here, every later module is upside. If the
+**Exit.** **The recording exists.** From here, every later module is upside. If the
 calendar collapses after this point, there is still a project to show.
 
 **What must not happen.** Starting M7 before the recording exists.
@@ -371,7 +404,7 @@ that the learning requirement is being met, and it is the thing an examiner test
 | Risk | Signal | What to do |
 |---|---|---|
 | The Rust lanes bottleneck on one person | L1 is `A` three modules running and nobody else has built | Force the rotation. A slower module is cheaper than a team of one. |
-| M6 slips past 5 March | M5 not closed by 19 Feb | Cut M8 and M9 immediately and give the weeks to M6. Do not wait to see. |
+| M6 overruns W15 | M5 not closed by the end of W13 | Cut M8 and M9 immediately and give the weeks to M6. Do not wait to see. |
 | The wire contract drifts | Java sends `epochFrom`, Rust expects `epoch_from` | It is frozen in W02 for exactly this reason. A change after that is an ADR. |
 | Someone cannot explain their own code | Friday session goes quiet | Stop the module. This is the failure mode the project is built to avoid. |
 | The container is lost again | — | It has happened twice. Everything now lives in git. Push daily. |

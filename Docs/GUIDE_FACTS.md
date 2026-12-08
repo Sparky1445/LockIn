@@ -37,7 +37,7 @@ Authority order (`DOC_INDEX.md` A): `CLAUDE.md` → `docs/adr/` (highest number 
 | Project | SafeIT — a policy-bound, tamper-evident secure container format | PROJECT_PLAN A |
 | Artefact | `.sfit` container file | SPEC A |
 | Author | Atharwa, final-year B.Tech CS major project | PROJECT_PLAN A |
-| Duration | 22 weeks from Sat 1 Aug 2026, **ending Fri 1 Jan 2027** (not 31 Dec 2026) | WEEKLY_PLAN D, CLAUDE B |
+| Duration | 22 weeks from Sat 1 Aug 2026, ending Fri 1 Jan 2027 — **superseded; see `MODULE_PLAN.md` §2 for the live schedule** | WEEKLY_PLAN D, CLAUDE B |
 | Weeks run | Saturday to Friday | WEEKLY_PLAN D |
 | Availability | 15–25 h/week | WEEKLY_PLAN D |
 | Licence | `MIT OR Apache-2.0` (declared in `Cargo.toml`; the `LICENSE` file does not exist yet) | Cargo.toml C |

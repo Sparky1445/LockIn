@@ -690,7 +690,7 @@ unreadable document you objected to.
 | **6–8** | **M2 + M3** | M4.6, M4.7 | M4.8 | M5.3–M5.6, **Rust** | M8.6, M8.7 | M8.6 |
 | **9–11** | Integration, **record the demo** | M4.9, M4.11 | M4.10, M4.12 | **Rust ramp** | **M9 starts** | **M10 starts** |
 | **12–13** | M6 | M7 prep | server support | M6 | M9 | M10 |
-| **14** | **M7 — code freeze Fri 6 Nov** | M7 | integration | M6 | M9 | M10 |
+| **14** | **M7 — code freeze** | M7 | integration | M6 | M9 | M10 |
 | **15** | *Diwali — nothing scheduled* | | | | | |
 | **16–19** | thesis | thesis | thesis | thesis | **M9 finishes** | **M10 finishes** |
 | **20–22** | paper, defence | chapters | chapters | video | paper | chapters |
@@ -712,7 +712,7 @@ what I predicted, and what I still do not understand. That last line is the valu
 3. **Week 5 — freeze the test files (M1.8).** After this the format is a contract.
 4. **Week 9 — record the demo.** Software that worked in October has worked, whatever
    December looks like.
-5. **Friday 6 November — code freeze.** Diwali is the next week, exams the week after.
+5. **Code freeze.** A festival week follows, then examinations.
 
 ---
 

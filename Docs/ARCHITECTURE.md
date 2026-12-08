@@ -407,8 +407,8 @@ fingerprints for out-of-band comparison) and the v1 residual risk.
 
 **v0.1's schedule did not close.** Independent estimation put the planned scope at ≈1,880 hours
 against ≈335 realistically available — **5.6× over**. Even at experienced-developer velocity and
-the optimistic hours ceiling it was still 1.8× over. And 22 weeks from 1 Aug 2026 ends
-**1 January 2027**, not 31 December 2026.
+the optimistic hours ceiling it was still 1.8× over. (The 22-week calendar this paragraph was
+written against has since been replaced; see `MODULE_PLAN.md` §2.)
 
 Live schedule now lives in **one place: `WEEKLY_PLAN.md`.** Phase shape:
 
@@ -439,8 +439,8 @@ planned documents.
 > is built**; the ADR is already written. If you keep Java clients anyway, `safeit-jni` and the
 > sealed-blob rule in §3.2 are mandatory, not optional.
 
-**What nobody had scheduled** (now immovable rows in `WEEKLY_PLAN.md`): Dussehra ~20 Oct (week 12)
-· **Diwali 8 Nov (week 15 — the middle of the Decipher)** · end-semesters weeks 16–19 · GATE peak
+**What nobody had scheduled** (now planned-for rows in `MODULE_PLAN.md` §2): the festival weeks
+· end-semester examinations · GATE peak
 Nov–Jan · department review panels · and **thesis plagiarism check + printing + binding, which
 typically means the real deadline is ~2 weeks before the official one.** Get the department
 calendar in week 1 and schedule backwards from the binding date.
