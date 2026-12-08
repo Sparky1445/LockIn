@@ -100,7 +100,25 @@ Prove it works: push a commit with a deliberate `clippy` warning, watch CI go re
 
 ## Part 3 — the cryptography dependencies · Monday and Tuesday
 
-These were all commented out. Add them back **one at a time**, running `cargo build` after each:
+> **Resolved 2026-12-08 — this section contradicted the task prompt at the end of
+> this card, which says "do not add any cryptography dependencies yet". The
+> contradiction was settled in favour of NOT enabling them in M1.**
+>
+> What Part 3 is actually asking for is the *research*: the pinned version and the
+> audit status of each crate. That deliverable stands and is done —
+> `Docs/DEPENDENCY_AUDIT.md`. Enabling the crates themselves moves to M2, when
+> code finally calls them.
+>
+> Doing the research turned up something the card did not anticipate:
+> **two of these crates now require a newer Rust than this project's MSRV of
+> 1.80.** `ed25519-dalek 2.2.0` needs 1.81 and `zeroize 1.9.2` needs 1.85, so
+> enabling them with ordinary caret ranges breaks the MSRV CI job immediately.
+> Exact pins to `=2.1.1` and `=1.8.1` resolve it; `subtle` must stay a caret
+> range because `hpke` requires 2.6. All of that is recorded, with the verified
+> paste-ready block, in `Docs/DEPENDENCY_AUDIT.md` §2.
+
+Research each of the following — the pinned version you would use and whether the
+crate has a published security audit. Do **not** enable them in `Cargo.toml` yet:
 
 | Crate | For |
 |---|---|
@@ -129,7 +147,8 @@ Pin exact versions. No `*`, no `^` ranges you have not read.
 - [ ] `#![forbid(unsafe_code)]` everywhere except `safeit-jni`
 - [ ] Four empty directories with `.gitkeep`
 - [ ] CI green on Ubuntu and Windows, with a screenshot of it going red on a deliberate warning
-- [ ] All nine crypto dependencies building, each pinned, with the version-and-audit table
+- [x] All nine crypto dependencies researched, each pinned, with the version-and-audit
+      table — `Docs/DEPENDENCY_AUDIT.md`. **Enabling them is M2's first task**, not M1's.
 - [ ] Pushed
 
 ## On Thursday you say

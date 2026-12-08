@@ -32,21 +32,33 @@ rust-version = "1.80"
 license      = "MIT OR Apache-2.0"
 repository   = "https://github.com/Sparky1445/LockIn"
 
-# Crypto dependencies stay commented until the module that needs them lands, and
-# are uncommented one at a time with the version and audit status recorded
-# (M1 lane L2). The tree builds with no external dependencies today.
+# Crypto dependencies stay commented until the module that needs them lands
+# (M1 lane L2 decision; rationale in Docs/DEPENDENCY_AUDIT.md §3). The tree
+# builds with no external dependencies today, which is why `cargo test` runs
+# offline and the MSRV job is cheap.
+#
+# READ BEFORE UNCOMMENTING. These versions were resolved and built together on
+# 2026-12-08; the two `=` pins are load-bearing, not stylistic:
+#
+#   ed25519-dalek 2.2.0 declares rust-version 1.81  > our MSRV 1.80
+#   zeroize       1.9.2 declares rust-version 1.85  > our MSRV 1.80
+#
+# Dropping either `=` means the next `cargo update` breaks the MSRV 1.80 CI job,
+# with an error that points at the compiler rather than at the change that
+# caused it. And `subtle` must stay a caret range: pinning =2.5.0 fails to
+# resolve, because hpke requires 2.6.
 [workspace.dependencies]
-# aes-gcm            = "0.10"
-# chacha20poly1305   = "0.10"
-# hkdf               = "0.12"
-# hpke               = "0.12"
-# argon2             = "0.5"
-# ed25519-dalek      = "2"
-# sha2               = "0.10"
-# zeroize            = "1"
-# subtle             = "2"
-# ciborium           = "0.2"
-# thiserror          = "2"
+# sha2             = "0.10"
+# hkdf             = "0.12"
+# aes-gcm          = "0.10"
+# chacha20poly1305 = "0.10"
+# hpke             = "0.12"      # no published audit — review before M4 adopts it
+# argon2           = "0.5"
+# subtle           = "2.5"       # caret, not exact: hpke needs 2.6
+# ed25519-dalek    = "=2.1.1"    # EXACT: see MSRV note above
+# zeroize          = "=1.8.1"    # EXACT: see MSRV note above
+# ciborium         = "0.2"
+# thiserror        = "2"
 
 [profile.release]
 overflow-checks = true   # arithmetic on attacker-controlled lengths must not wrap in release
