@@ -11,7 +11,8 @@
 
 #[cfg(test)]
 mod tests {
-    use super::{parse_inner, Error};
+    use crate::error::{Denied, Error};
+    use crate::preamble::{parse, parse_inner, Preamble, PREAMBLE_LEN as SPEC_PREAMBLE_LEN};
 
     const PREAMBLE_LEN: usize = 0x40;
     const MAX_HEADER_LEN: u32 = 1 << 20;
@@ -220,11 +221,47 @@ mod tests {
         ));
     }
 
-    // M1-SACHIN.md asks for parse(to_bytes(p)) == p. The task card does not
-    // define the Preamble serializer API or its field names. Add this test
-    // once Prince confirms the exact serializer method/signature; do not guess.
-    //
-    // Suggested final form (API intentionally not assumed):
-    // #[test]
-    // fn parsing_a_serialized_preamble_returns_the_original_value() { ... }
+    // Row 24 of M1-SACHIN.md. Written once Prince's serializer landed:
+    // `Preamble::to_bytes(&self) -> [u8; PREAMBLE_LEN]`.
+    #[test]
+    fn parsing_a_serialized_preamble_returns_the_original_value() {
+        let original = parse_inner(&valid()).expect("the valid() helper must parse");
+        let round_tripped = parse_inner(&original.to_bytes()).expect("serialized form must parse");
+        assert_eq!(original, round_tripped);
+        assert_eq!(original.to_bytes(), valid());
+    }
+
+    // The locally declared PREAMBLE_LEN must agree with the crate's own constant,
+    // otherwise every offset in this file is being checked against the wrong layout.
+    #[test]
+    fn the_local_preamble_length_matches_the_crate_constant() {
+        assert_eq!(PREAMBLE_LEN, SPEC_PREAMBLE_LEN);
+    }
+
+    // The public entry point must not leak which check failed (SPEC.md §10).
+    #[test]
+    fn the_public_parser_reports_only_denied() {
+        assert_eq!(parse(&[]), Err(Denied));
+        let mut bytes = valid();
+        bytes[0] = 0x00;
+        assert_eq!(parse(&bytes), Err(Denied));
+    }
+
+    // A parsed preamble is a plain value; constructing one directly and serializing
+    // it must produce the same bytes the parser accepts.
+    #[test]
+    fn a_hand_built_preamble_serializes_to_an_acceptable_form() {
+        let built = Preamble {
+            version: 0x0001,
+            suite: 0x0001,
+            flags: 0,
+            header_len: 0,
+            slots_len: 0,
+            policy_len: 0,
+            payload_len: 0,
+            chunk_size: MIN_CHUNK_SIZE,
+            container_id: [0u8; 16],
+        };
+        assert!(parse_inner(&built.to_bytes()).is_ok());
+    }
 }

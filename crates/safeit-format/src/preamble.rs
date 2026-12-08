@@ -136,10 +136,16 @@ pub(crate) fn parse_inner(bytes: &[u8]) -> Result<Preamble, Error> {
         return Err(Error::LengthCap);
     }
 
+    // Laid out four bytes per line so the offsets can be read straight off
+    // SPEC §1. rustfmt would put each byte on its own line and lose that.
+    #[rustfmt::skip]
     let payload_len = u64::from_le_bytes([
         bytes[0x18], bytes[0x19], bytes[0x1A], bytes[0x1B],
         bytes[0x1C], bytes[0x1D], bytes[0x1E], bytes[0x1F],
     ]);
+    // Laid out four bytes per line so the offsets can be read straight off
+    // SPEC §1. rustfmt would put each byte on its own line and lose that.
+    #[rustfmt::skip]
     let chunk_size = u64::from_le_bytes([
         bytes[0x20], bytes[0x21], bytes[0x22], bytes[0x23],
         bytes[0x24], bytes[0x25], bytes[0x26], bytes[0x27],
@@ -384,3 +390,10 @@ mod tests {
         assert!(matches!(parsed, Ok(Preamble { suite: 0xBEEF, .. })));
     }
 }
+
+// Sachin's negative-test suite (M1 lane L3). It lives in its own file so that the
+// tests written against the agreed signature stay visibly separate from the tests
+// written by the implementer.
+#[cfg(test)]
+#[path = "preamble_tests.rs"]
+mod preamble_tests;
