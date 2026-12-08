@@ -29,41 +29,61 @@ The risk it carries is idle capacity — a module with a single-threaded critica
 people watching. The fix is that **every module is split into five lanes that can run at the same
 time**, and the lanes are defined so that none of them is "wait for the implementer".
 
-### The five lanes
+### The four lanes
+
+Sachin moved to UI/UX full time at the end of M1, so the code team is four, not
+five. The Wire lane has been folded into Prove rather than dropped: its work —
+fixtures, the CLI subcommand, whatever makes this module's output usable by the
+next — is small in most modules and belongs with the person already writing that
+module's documentation.
 
 | Lane | Name | What this person does, in every module |
 |---|---|---|
 | **L1** | **Build** | The module's primary implementation |
 | **L2** | **Build** | The adjacent half — the inverse operation, the second data path |
 | **L3** | **Break** | Negative tests, **written before L1/L2's code exists**, against the agreed signature |
-| **L4** | **Prove** | The ADR, the doc update, and the report section for this module |
-| **L5** | **Wire** | Fixtures, the CLI subcommand, and whatever makes this module's output usable by the next |
+| **L4** | **Prove & Wire** | The ADR, the doc update, the report section — plus the fixtures, CLI subcommand or generator that makes this module usable by the next |
 
-**L3 starts first, not last.** The breaker writes tests against a signature everyone has agreed,
-before the implementation exists. This is what makes five people fit inside one module without
-blocking, and it is the project's own rule — *no check that cannot fail*.
+**L3 starts first, not last.** The breaker writes tests against a signature
+everyone has agreed, before the implementation exists. This is what lets four
+people work one module without blocking each other, and it is the project's own
+rule — *no check that cannot fail*.
+
+**The Break lane is the one that must never be cut.** It was the lane that went
+half-delivered in M1 — the tests arrived, the mutation exercise did not — and the
+retrospective found both test suites had been written from the same task card, so
+they mirrored each other instead of attacking the code. From M2, the breaker
+writes cases from `SPEC.md` directly, without reading the implementer's card, and
+must include at least one case the specification does not mention.
 
 ### Lane rotation
 
-Nobody holds the same lane twice in a row. By M6 everyone has built, broken, proved and wired.
+Nobody holds the same lane twice in a row. By M5 everyone has built, broken and
+proved; the cycle then repeats.
 
-| Module | L1 Build | L2 Build | L3 Break | L4 Prove | L5 Wire |
-|---|---|---|---|---|---|
-| M1 | A | W1 | S | M | W2 |
-| M2 | A | W2 | W1 | S | M |
-| M3 | A | W1 | M | W2 | S |
-| M4 | W1 | A | S | M | W2 |
-| M5 | W2 | W1 | M | A | S |
-| M6 | A | W2 | S | M | W1 |
-| M7 | W1 | S | A | M | W2 |
-| M8 | W2 | W1 | M | S | A |
-| M9 | A | W1 | W2 | M | S |
-| M10 | S | M | A | W1 | W2 |
-| M11 | all five — see M11 |
+| Module | L1 Build | L2 Build | L3 Break | L4 Prove & Wire |
+|---|---|---|---|---|
+| M2 | P | A | K | V |
+| M3 | A | K | V | P |
+| M4 | V | P | A | K |
+| M5 | K | V | P | **A** |
+| M6 | P | A | K | V |
+| M7 | A | K | V | P |
+| M8 | V | P | A | K |
+| M9 | K | V | P | A |
+| M10 | P | A | K | V |
+| M11 | all four — see M11 |
 
-**Seats:** `A` Atharwa · `W1` `W2` the other two fullstack developers · `S` cybersecurity ·
-`M` AI/ML. That is five people. *(v2.0 said "team of 5" while listing six codes — the sixth was a
-duplicate seat. Resolved here.)*
+**Seats:** `A` Atharwa · `P` Prince · `K` Kavy · `V` Avinash.
+Sachin is on UI/UX and holds no code lane; his work is described in §4.
+
+**M5 is a deliberate exception.** GATE falls in W11–W12, so Atharwa is placed in
+Prove — the lightest lane — even though it does not fit the rotation. The schedule
+outranks the rotation exactly once, and this is it.
+
+**M1 ran under the old five-seat model** and is recorded in
+`WorkSplits/Week1(19Nov - 26Nov)/`. Two of its five lanes went undelivered, which
+is the main reason the Break lane now carries an explicit warning above.
 
 ### The rule that outranks the schedule
 
@@ -159,6 +179,11 @@ what "done" means. A module is done when the exit condition is met — not when 
 
 ### M1 — Foundations and unblocking · W01–W02
 
+> **Complete.** M1 ran under the old five-seat model (`S` cybersecurity, `M` AI/ML,
+> `W1`/`W2` fullstack) and the lane letters below are historical. Outcome and what each
+> person delivered: `WorkSplits/Week1(19Nov - 26Nov)/`. From M2 the team is four seats —
+> see the rotation table in §1.
+
 **Purpose.** Everyone can build, run and read the project; the decisions that block all code get
 made; the three contradictions that would produce broken cryptography get resolved.
 
@@ -189,11 +214,10 @@ module. A team that skips it writes the same wrong cryptography three times.
 
 | Lane | Work |
 |---|---|
-| **L1 · A** | `write_container` — preamble, section lengths, trailer, `TOTAL_LEN`, `TIFS`. |
-| **L2 · W2** | `read_container` — the inverse, streaming, every length bounds-checked before allocation. |
-| **L3 · W1** | Round-trip property tests and the truncation/splice suite. A file cut at any byte must be refused. |
-| **L4 · S** | ADR on the chunking parameters; report section on the format. Verify `MAX_CHUNKS` is `(1<<32)-1` and that the AAD uses LE64 both fields. |
-| **L5 · M** | Build `tests/vectors/` — the frozen known-answer files — and the generator that produced them. |
+| **L1 · P** | `write_container` — preamble, section lengths, trailer, `TOTAL_LEN`, `TIFS`. |
+| **L2 · A** | `read_container` — the inverse, streaming, every length bounds-checked before allocation. |
+| **L3 · K** | Round-trip property tests and the truncation/splice suite. A file cut at any byte must be refused. |
+| **L4 · V** | ADR on the chunking parameters; report section on the format. Verify `MAX_CHUNKS` is `(1<<32)-1` and that the AAD uses LE64 both fields. · Build `tests/vectors/` — the frozen known-answer files — and the generator that produced them. |
 
 **Exit.** Round-trip holds for 0 bytes, 1 byte, 1 MiB, and a file larger than one chunk · every
 malformed input is refused with the opaque `Denied` · **vectors frozen at the end of M2** · Merkle root
@@ -212,10 +236,9 @@ commitment binds the leaf count.
 | Lane | Work |
 |---|---|
 | **L1 · A** | `derive_kek` and `wrap_cek` — currently `todo!()`. HKDF with the domain-separating label, exactly as `CLAUDE.md` states it. |
-| **L2 · W1** | `unwrap_cek` and the slot layout — recipients × 32 epochs, the AAD binding `cid ‖ recipient ‖ slot_type ‖ LE64(e)`. |
-| **L3 · M** | The tests that prove independence: Alice's share must not open Bob's slot; an epoch-4 share must not open an epoch-5 slot; a slot must not transplant between containers. |
-| **L4 · W2** | Report section on the key hierarchy, including **why the CEK is random and not derived**. Quote ADR 0010. |
-| **L5 · S** | Constant-time comparison everywhere a tag is checked; `Secret32` zeroize-on-drop verified by test. |
+| **L2 · K** | `unwrap_cek` and the slot layout — recipients × 32 epochs, the AAD binding `cid ‖ recipient ‖ slot_type ‖ LE64(e)`. |
+| **L3 · V** | The tests that prove independence: Alice's share must not open Bob's slot; an epoch-4 share must not open an epoch-5 slot; a slot must not transplant between containers. |
+| **L4 · P** | Report section on the key hierarchy, including **why the CEK is random and not derived**. Quote ADR 0010. · Constant-time comparison everywhere a tag is checked; `Secret32` zeroize-on-drop verified by test. |
 
 **Exit.** A CEK wraps and unwraps through a KEK built from two shares · the three independence
 tests pass · no key material reaches a log, a `Debug` impl or a `String` · `cargo clippy` clean.
@@ -233,11 +256,10 @@ that is the bug announcing itself.
 
 | Lane | Work |
 |---|---|
-| **L1 · W1** | The keystore backend — DPAPI on Windows, Secret Service on Linux. Generate the X25519 pair; never export the private half. |
-| **L2 · A** | HPKE seal and unseal of `share_device_r` against the device public key. |
-| **L3 · S** | Copy the container to a second machine and prove it fails. The fuzzy fingerprint under drift: 6 attributes, threshold 4, minimum 2 present. |
-| **L4 · M** | Report section on device binding and the trust assumption in `THREAT_MODEL.md` §3a — the server operates the directory and could insert its own key. |
-| **L5 · W2** | `safeit enrol` as a CLI subcommand. Two machines, two device records. |
+| **L1 · V** | The keystore backend — DPAPI on Windows, Secret Service on Linux. Generate the X25519 pair; never export the private half. |
+| **L2 · P** | HPKE seal and unseal of `share_device_r` against the device public key. |
+| **L3 · A** | Copy the container to a second machine and prove it fails. The fuzzy fingerprint under drift: 6 attributes, threshold 4, minimum 2 present. |
+| **L4 · K** | Report section on device binding and the trust assumption in `THREAT_MODEL.md` §3a — the server operates the directory and could insert its own key. · `safeit enrol` as a CLI subcommand. Two machines, two device records. |
 
 **Exit.** A file packed for machine A is refused on machine B · the private key is confirmed
 non-exportable where the platform allows it, and the limit is documented where it does not.
@@ -252,11 +274,10 @@ non-exportable where the platform allows it, and the limit is documented where i
 
 | Lane | Work |
 |---|---|
-| **L1 · W2** | Javalin 7 skeleton, the routes, the global exception handler. **Every refusal identical** — same 403, same body, random reference code. |
-| **L2 · W1** | SQLite schema, six tables, every query through a `PreparedStatement`. `server_root_cid` read by exactly one function. |
-| **L3 · M** | The test that proves rule 2: five different causes of refusal, five byte-identical responses, five different reference codes. |
-| **L4 · A** | Review only — the derivation labels, the AAD construction, the Ed25519 signing path. Light week by design. |
-| **L5 · S** | The licence handler end to end: verify the challenge, check revocation and the epoch window, derive, HPKE-seal to the device. |
+| **L1 · K** | Javalin 7 skeleton, the routes, the global exception handler. **Every refusal identical** — same 403, same body, random reference code. |
+| **L2 · V** | SQLite schema, six tables, every query through a `PreparedStatement`. `server_root_cid` read by exactly one function. |
+| **L3 · P** | The test that proves rule 2: five different causes of refusal, five byte-identical responses, five different reference codes. |
+| **L4 · A** | Review only — the derivation labels, the AAD construction, the Ed25519 signing path. Light week by design. · The licence handler end to end: verify the challenge, check revocation and the epoch window, derive, HPKE-seal to the device. |
 
 **Exit.** All seven endpoints respond · a licence request from an enrolled device returns a sealed
 share · a revoked recipient and an unknown container are indistinguishable from outside · the
@@ -276,11 +297,10 @@ revoked so the next open fails. CLI only — no GUI.
 
 | Lane | Work |
 |---|---|
-| **L1 · A** | `safeit pack` and `safeit open` wired through the real crypto path. |
-| **L2 · W2** | The licence round trip from the client side — request, relay the opaque blob, unseal in Rust. |
-| **L3 · S** | Run the demo on two physical machines until it works three times consecutively from a cold start. |
-| **L4 · M** | **Record it.** Screen capture of the full sequence, plus the reset procedure timed under two minutes. |
-| **L5 · W1** | The network fallback ladder — what the demo does when the room's wifi fails. Five rungs, each tested. |
+| **L1 · P** | `safeit pack` and `safeit open` wired through the real crypto path. |
+| **L2 · A** | The licence round trip from the client side — request, relay the opaque blob, unseal in Rust. |
+| **L3 · K** | Run the demo on two physical machines until it works three times consecutively from a cold start. |
+| **L4 · V** | **Record it.** Screen capture of the full sequence, plus the reset procedure timed under two minutes. · The network fallback ladder — what the demo does when the room's wifi fails. Five rungs, each tested. |
 
 **Exit.** **The recording exists.** From here, every later module is upside. If the
 calendar collapses after this point, there is still a project to show.
@@ -295,11 +315,10 @@ calendar collapses after this point, there is still a project to show.
 
 | Lane | Work |
 |---|---|
-| **L1 · W1** | The epoch schedule end to end: `epoch_len = max(3600, ceil(window/32))`, `e(t)` from `not_before`. |
-| **L2 · S** | Revocation: the row, `effective_from_epoch`, and the licence handler refusing from that epoch forward. |
-| **L3 · A** | Clock-forward test. Set the system clock past `not_after` and prove no share is issued. |
-| **L4 · M** | Report section stating both bounds honestly: granularity is one epoch; revocation is forward-acting; **the open file does not die mid-session**. |
-| **L5 · W2** | `issued_share` recording, so revocation latency is a computed number rather than a guess. |
+| **L1 · A** | The epoch schedule end to end: `epoch_len = max(3600, ceil(window/32))`, `e(t)` from `not_before`. |
+| **L2 · K** | Revocation: the row, `effective_from_epoch`, and the licence handler refusing from that epoch forward. |
+| **L3 · V** | Clock-forward test. Set the system clock past `not_after` and prove no share is issued. |
+| **L4 · P** | Report section stating both bounds honestly: granularity is one epoch; revocation is forward-acting; **the open file does not die mid-session**. · `issued_share` recording, so revocation latency is a computed number rather than a guess. |
 
 **Exit.** Both demos run · the report says "the *next* open fails", nowhere says "instant" · the
 retired sentence *"past the deadline no valid share exists anywhere"* appears nowhere.
@@ -313,11 +332,10 @@ call the server, write the `.sfit`.
 
 | Lane | Work |
 |---|---|
-| **L1 · W2** | The `egui` shell and the pack flow |
-| **L2 · W1** | Rasterisation via `pdftoppm` shell-out — 180 DPI, page index into the sealed policy |
-| **L3 · M** | Malformed input: a corrupt PDF, a 2 GB file, a file with no read permission |
-| **L4 · S** | The GPL boundary note — shelling out to poppler is fine; linking would not be |
-| **L5 · A** | Packaging: one binary per platform, built in CI |
+| **L1 · V** | The `egui` shell and the pack flow |
+| **L2 · P** | Rasterisation via `pdftoppm` shell-out — 180 DPI, page index into the sealed policy |
+| **L3 · A** | Malformed input: a corrupt PDF, a 2 GB file, a file with no read permission |
+| **L4 · K** | The GPL boundary note — shelling out to poppler is fine; linking would not be · Packaging: one binary per platform, built in CI |
 
 **Exit.** A non-technical person can pack a file without touching a terminal.
 
@@ -329,11 +347,10 @@ Decipher GUI: open, verify, licence, decode PNG, composite the watermark **insid
 
 | Lane | Work |
 |---|---|
-| **L1 · A** | The open flow through the typestate guard |
-| **L2 · W1** | PNG decode and paging |
-| **L3 · W2** | The watermark is composited into the bitmap, not drawn over it — prove a UI-layer overlay is not what ships |
-| **L4 · M** | Report section on why there is no document parser in the viewer |
-| **L5 · S** | Idle timeout and zeroize on close, verified with a memory inspection |
+| **L1 · K** | The open flow through the typestate guard |
+| **L2 · V** | PNG decode and paging |
+| **L3 · P** | The watermark is composited into the bitmap, not drawn over it — prove a UI-layer overlay is not what ships |
+| **L4 · A** | Report section on why there is no document parser in the viewer · Idle timeout and zeroize on close, verified with a memory inspection |
 
 **Exit.** The demo runs through the GUI instead of the CLI. The CLI path still works.
 
@@ -343,14 +360,33 @@ Decipher GUI: open, verify, licence, decode PNG, composite the watermark **insid
 
 | Lane | Work |
 |---|---|
-| **L1 · S** | Ten attacks against our own system, each written up with what it cost and whether it worked |
-| **L2 · M** | Four metrics — throughput, latency, container overhead, chunk-size trade-off. Measure, do not assert. |
-| **L3 · A** | Fuzz the parser. `fuzz/` has been empty since September. |
-| **L4 · W1** | The evaluation chapter from L1 and L2's numbers |
-| **L5 · W2** | The graph set: chunk size against throughput, container overhead against recipient count |
+| **L1 · P** | Ten attacks against our own system, each written up with what it cost and whether it worked |
+| **L2 · A** | Four metrics — throughput, latency, container overhead, chunk-size trade-off. Measure, do not assert. |
+| **L3 · K** | Fuzz the parser. `fuzz/` has been empty since the workspace was rebuilt. |
+| **L4 · V** | The evaluation chapter from L1 and L2's numbers · the graph set: chunk size against throughput, container overhead against recipient count |
 
 **Exit.** Every claim in `SECURITY_PROPERTIES.md` is either demonstrated or marked as not
 demonstrated. No claim is left ambiguous.
+
+---
+
+### Sachin — UI/UX, running alongside M2 onward
+
+Sachin holds no code lane. His work runs in parallel to the modules and lands in
+M8 and M9, when the two applications are built.
+
+| When | What |
+|---|---|
+| M2–M5 | Wireframes and flows for both applications, iterated against feedback. The Figma MVP already covers enrolment, packing, opening, the single denial screen, and withdrawal |
+| M5–M7 | Component states for every refusal path. The constraint that shapes the whole design: **there is exactly one denial screen** and it never says why |
+| M8 | Hand the sender-app design to whoever holds L1, in a form they can build from — spacing, states, copy |
+| M9 | The same for the viewer, including the watermark treatment and the absence of save, print and share controls |
+| M10–M11 | Screenshots for the report; the design chapter |
+
+**The one rule his work must obey:** a right the recipient does not have is
+**absent**, never greyed out. A disabled control that explains itself leaks the
+policy. That is `CLAUDE.md` invariant 5 expressed in pixels, and it is the thing
+most likely to be broken by ordinary good UI instinct.
 
 ---
 
